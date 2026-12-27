@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: v0.4
+project:
+  name: First-order rotation of the polar factor under two-sided perturbation
+  description: |-
+    For an invertible real matrix X with singular value decomposition X = U diag(s) V^T and polar factor Q = U V^T, this formalization proves that the polar factor is differentiable along every path through X that is differentiable at X, and gives the derivative in closed form: for a path with derivative K, it is U Omega V^T with Omega_ij = ((U^T K V)_ij - (U^T K V)_ji) / (s_i + s_j). Differentiability is proved, not assumed, and nothing is required of the path away from the base point.
+
+    The main result is the rotation law for a two-sided perturbation F(a) X G(a) with F(0) = G(0) = I and symmetric generators F'(0) = -A, G'(0) = -B: the polar factor turns at the rate U Omega V^T with Omega_ij = ((U^T A U)_ij - (V^T B V)_ij) (s_i - s_j) / (s_i + s_j). Three consequences are proved: each entry of Omega is bounded by the corresponding entry of U^T A U - V^T B V, whatever the singular values; the rate is zero when A Q = Q B (for instance A = f(X X^T), B = f(X^T X)); and it is zero when X is a positive multiple of an orthogonal matrix. For a wide matrix of full row rank the same law holds on the row space, and the block of the polar factor outside the row space turns at a rate, the off-diagonal block of -V^T B V, that does not involve the singular values.
+
+    The definition of the polar factor used, Y (Y^T Y)^(-1/2), is shown to give the orthogonal factor of the polar decomposition, with positive definite second factor, and to be the only such factor.
+  authors:
+  - Tristan Hearn
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tristan Hearn
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    framework: Claude Code
+  - method: manual
+    notes: Human-directed choice of statements and review; Lean 4 proofs drafted and iterated with
+      coding-agent assistance.
+review:
+  status: author-verified
+  notes: Author-reviewed statements; mechanically verified with lake comparator under the standard
+    axioms.
+classification:
+  arxiv:
+  - math.NA
+  - math.FA
+  msc2020:
+  - 15A23
+  - 65F35
+  - 15A60
+sources:
+- title: Computing the Frechet derivative of the polar decomposition
+  type: paper
+  relationship: adapts
+  authors:
+  - Evan S. Gawlik
+  - Melvin Leok
+  id: arXiv:1608.04491
+  note: Section 5 characterizes the Frechet derivative L of the unitary polar factor at A = U H in the
+    direction E by the Lyapunov equation H Y + Y H = U^* E - E^* U for Y = U^* L (their equation (66)),
+    and, for square A with singular value decomposition P Sigma Q^*, gives its solution in components,
+    G_ij = (F_ij - conj(F_ji)) / (sigma_i + sigma_j) with F = P^* E Q and G = P^* L Q, attributing the
+    formula to Kenney and Laub (SIAM J. Sci. Stat. Comput. 12 (1991), 488-504, their equation (2.18),
+    known to the author only as cited in this paper). For rectangular A of full rank, their Lemma 6,
+    equation (29), gives the derivative in a direction orthogonal to the range as E H^(-1).
+    hasDerivAt_polarFactor is the component formula for real square matrices, with a proof that the
+    derivative exists that asks only for differentiability of the path at the base point; existence is
+    obtained from smoothness of the matrix square root on the positive definite matrices, and the value
+    by differentiating orthogonality and the symmetry of Q^T Y, as in their derivation of (66). The
+    complement block of polarWide_rotation is equation (29) evaluated on the two-sided path.
+- title: Lean development in this repository
+  type: other
+  relationship: other
+  authors:
+  - Tristan Hearn
+  note: What is added here to the known derivative. The rotation law (polarFactor_rotation,
+    polarFactor_rotation_exp) evaluates the component formula on a two-sided perturbation F(a) X G(a)
+    with symmetric generators, where it factors as the relative gap (s_i - s_j) / (s_i + s_j) times the
+    difference of the generators in the singular bases; this is a substitution, stated and proved for
+    arbitrary families differentiable at one point. From it follow the entrywise bound abs_rotation_le
+    and the two vanishing cases (generators intertwined by the polar factor; base point a multiple of
+    an orthogonal matrix). polarWide_rotation is the corresponding statement for wide matrices of full
+    row rank. The rate is also the first-order limit of the exact perturbation equation (11) of Li
+    (1997) for a multiplicative perturbation, written in components; Li uses that equation for norm
+    bounds and does not state the limit. The author has not found the factored rate stated as such in
+    the sources listed here, which give the derivative for a general direction (Gawlik and Leok),
+    norm bounds for two-sided perturbations (Li; Liu, Luo and Xu) or an exact invariance criterion
+    (Caruso); the contribution claimed is the statement, its consequences and the formalization.
+- title: Relative perturbation bounds for the unitary polar factor
+  type: paper
+  relationship: background
+  authors:
+  - Ren-Cang Li
+  id: 10.1007/BF02510173
+  note: BIT 37 (1997), 67-75; read as LAPACK Working Note 83. For a multiplicative perturbation
+    D1^* B D2 of a full-column-rank matrix, Theorem 1 bounds the change of the unitary polar factor in
+    the Frobenius norm by the distances of D1 and D2 from the identity, independently of the singular
+    values of B. The proof rests on the exact equation (11), Sigma~ X + X Sigma = Sigma~ E + E~ Sigma
+    with X = U~^* U - V~^* V, whose components are (s~_i + s_j) x_ij = s~_i e_ij + e~_ij s_j. With
+    D1^* = I - a A and D2 = I - a B symmetric, the first-order limit of this equation is the rate of
+    polarFactor_rotation, x_ij = a (A~_ij - B~_ij)(s_j - s_i) / (s_i + s_j); Li does not write this
+    limit. abs_rotation_le is a first-order, entrywise statement of the independence in Theorem 1.
+- title: New multiplicative perturbation bounds for the generalized polar decomposition
+  type: paper
+  relationship: background
+  authors:
+  - Na Liu
+  - Wei Luo
+  - Qingxiang Xu
+  id: arXiv:1807.03298
+  note: Frobenius-norm bounds for the change of the subunitary polar factor under D1^* A D2, including
+    rank-deficient A. Bounds, not a first-order expansion.
+- title: When Preconditioning Changes Muon's Polar Factor
+  type: other
+  relationship: background
+  authors:
+  - Chris Caruso
+  id: 10.83249/nspf-zr43
+  note: Preprint, 23 December 2026. Proposition 1 gives an exact criterion for a two-sided positive
+    diagonal scaling L A R of a full-column-rank matrix A = Q H to keep the polar factor Q, namely
+    (I - Q Q^T) L Q = 0 and B H R = R H B with B = Q^T L Q. For square A, linearising L = I - a A',
+    R = I - a B' turns the second condition into [Q^T A' Q - B', H] = 0, which is the vanishing of the
+    rate Omega proved here. polarFactor_rotation_eq_zero_of_intertwined and
+    polarFactor_rotation_eq_zero_of_orthogonal are therefore first-order statements, for general
+    symmetric generators, of the kind of invariance that this proposition settles exactly for diagonal
+    scalings; the preprint does not treat the derivative.

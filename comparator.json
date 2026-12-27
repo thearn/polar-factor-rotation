@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolarRotation.polarFactor_orthogonal",
+    "PolarRotation.polarFactor_posDef",
+    "PolarRotation.polarFactor_unique",
+    "PolarRotation.polarWide_orthonormal",
+    "PolarRotation.hasDerivAt_polarFactor",
+    "PolarRotation.rotation_transpose",
+    "PolarRotation.abs_rotation_le",
+    "PolarRotation.polarFactor_rotation",
+    "PolarRotation.polarFactor_rotation_exp",
+    "PolarRotation.polarFactor_rotation_eq_zero_of_intertwined",
+    "PolarRotation.polarFactor_rotation_eq_zero_of_orthogonal",
+    "PolarRotation.polarWide_rotation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
